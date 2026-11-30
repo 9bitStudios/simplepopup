@@ -1,35 +1,29 @@
 SimplePopup.js
 ===========
 
-A lightweight responsively-behaving jQuery popup plugin, without all of the extra junk.
+A lightweight responsively-behaving popup in plain JavaScript (no jQuery or other dependencies), without all of the extra junk.
 
-All you have to do is give a container element the CSS class of .simplePopup. Then on whatever event you like simply call simplePopup on this element.
+All you have to do is give a container element the CSS class of .simplePopup. Then on whatever event you like simply call simplePopup with this element (or a selector for it).
 
 ```javascript
-$(document).ready(function(){
-
-    $('a.show1').click(function(){
-        $('#pop1').simplePopup();
-    }); 
-  
+document.querySelector('a.show1').addEventListener('click', function () {
+    simplePopup('#pop1');
 });
 ```
 
 You can do this for as many different elements as you like...
 
 ```javascript
-$(document).ready(function(){
+document.querySelector('a.show1').addEventListener('click', function () {
+    simplePopup('#pop1');
+});
 
-    $('a.show1').click(function(){
-        $('#pop1').simplePopup();
-    }); 
-
-    $('a.show2').click(function(){
-        $('#pop2').simplePopup();
-    }); 
-  
+document.querySelector('a.show2').addEventListener('click', function () {
+    simplePopup(document.getElementById('pop2'), { centerPopup: false });
 });
 ```
+
+`simplePopup()` returns an object with a `close()` method if you need to close the popup from code.
 
 ### Options
 
